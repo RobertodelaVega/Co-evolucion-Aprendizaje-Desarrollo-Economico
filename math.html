@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <title>Tratamiento del objeto complejo: formalización y procedimiento</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: white;
+      color: black;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 18px;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .contenido {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      font-weight: normal;
+      margin-top: 1.8em;
+      margin-bottom: 0.5em;
+    }
+    h1 { font-size: 1.8rem; text-align: center; margin-top: 0; }
+    h2 { font-size: 1.4rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+    h3 { font-size: 1.2rem; font-style: italic; margin-top: 1.2em; }
+    p {
+      margin-bottom: 0.8rem;
+      text-align: justify;
+    }
+    .equation {
+      display: block;
+      text-align: center;
+      margin: 1.2rem 0;
+      padding: 0.3rem 0;
+      overflow-x: auto;
+    }
+    ol, ul {
+      margin: 0.5rem 0 1rem 2rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f5f5f5;
+      font-weight: bold;
+    }
+    .note {
+      margin-top: 2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #aaa;
+      font-size: 0.85rem;
+    }
+    code {
+      font-family: monospace;
+      background: #f4f4f4;
+      padding: 0 0.2rem;
+    }
+    @media (max-width: 700px) {
+      body { padding: 1rem; font-size: 16px; }
+      .equation { overflow-x: auto; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<div class="contenido">
+
+<h1>Tratamiento del objeto complejo:<br>formalización, procedimiento y traducción empírica</h1>
+
+<p style="text-align:center; margin-bottom:1.5rem;">Explicación procesual · Cambios de régimen · Tabla integrada</p>
+
+<h2>1. Intuición central: el tiempo como secuencia de regímenes</h2>
+<p>El objeto de estudio no es una colección de hechos aislados ni una serie cronológica uniforme, sino una <strong>trayectoria coevolutiva</strong>. El fenómeno observado cambia no solo en magnitud, sino en la forma misma en que sus variables se relacionan. En un sistema complejo adaptativo, el tiempo no funciona como un contenedor vacío, sino como una secuencia de <em>regímenes</em>. Cada régimen tiene reglas relativamente estables de interacción; cuando esas reglas cambian, el sistema entra en otra fase. La segmentación 2004, 2009, 2015 no es decorativa: es una hipótesis formal sobre puntos en los que cambia la dinámica generadora.</p>
+
+<p>Epistemológicamente, se realizan tres operaciones simultáneas: (1) convertir historia en estructura temporal; (2) convertir textos en observables formales; (3) convertir esas observaciones en una trayectoria de estados del sistema. Esta triple traducción permite tratar un objeto complejo sin reducirlo a una descripción narrativa.</p>
+
+<h2>2. Formalización del sistema global</h2>
+<p>Sea el sistema en el instante $t$:</p>
+<div class="equation">$$ \mathcal{S}_t = (\mathcal{A}_t,\mathcal{E}_t,\mathcal{R}_t,\mathcal{X}_t) $$</div>
+<p>donde $\mathcal{A}_t$ representa agentes o unidades analíticas, $\mathcal{E}_t$ el entorno institucional-económico, $\mathcal{R}_t$ el conjunto de reglas efectivas de interacción y $\mathcal{X}_t$ el estado agregado observable. En este estudio, $\mathcal{X}_t$ se escribe como un vector de estado:</p>
+<div class="equation">$$ \mathcal{X}_t = \begin{bmatrix} GA_t \\ HH_t \\ VAS_t \\ NCE_t \end{bmatrix} $$</div>
+<p>El objeto complejo no se identifica con una sola variable, sino con un vector. Esto impide el error clásico de explicar toda la evolución por una única causa.</p>
+
+<h2>3. Unidad mínima de observación: el objeto sistémico</h2>
+<p>Cada abstract se transforma en una unidad semántico-sistémica. Para una observación $i$ en el tiempo $t$:</p>
+<div class="equation">$$ O_i^{(t)} = (a_i^{(t)}, o_i^{(t)}, p_i^{(t)}, c_i^{(t)}, \tau_i^{(t)}, r_i^{(t)}, e_i^{(t)}) $$</div>
+<p>donde $a$ = acción, $o$ = objeto de acción, $p$ = finalidad, $c$ = contexto, $\tau$ = dimensión tecnológica, $r$ = regla local codificada, $e$ = efecto sistémico inferido. El objeto no es una "cosa" simple, sino una <strong>configuración relacional de atributos</strong>.</p>
+
+<h2>4. Codificación vectorial</h2>
+<p>Para hacer comparable la semántica, cada observación se proyecta a un espacio vectorial:</p>
+<div class="equation">$$ \mathbf{v}_i^{(t)} = [\delta_a, \delta_o, \delta_p, \delta_c, \delta_{\tau}, \delta_{R1}, \ldots, \delta_{R7}]^{\mathsf{T}} $$</div>
+<p>con $\delta \in \{0,1\}$ o, si se prefiere, $\delta \in [0,1]$ para codificación difusa. Este paso transforma semántica en estructura matemática operable.</p>
+
+<h2>5. Agregación por fases: del micro al meso</h2>
+<p>Sea $P_k$ una fase temporal (régimen). El vector promedio de la fase es:</p>
+<div class="equation">$$ \bar{\mathbf{v}}_{P_k} = \frac{1}{|P_k|} \sum_{t \in P_k} \frac{1}{N_t} \sum_{i=1}^{N_t} \mathbf{v}_i^{(t)} $$</div>
+<p>Este promedio no elimina la complejidad: la resume en un nivel analítico. Se pasa del nivel micro (abstracts) al nivel meso (regularidades) y luego al nivel macro (métricas agregadas).</p>
+
+<h2>6. Dinámica dependiente del régimen</h2>
+<p>En un sistema lineal bastaría $\mathbf{x}_{t+1}=A\mathbf{x}_t$, pero aquí las interacciones son no lineales y dependen del régimen. La formulación adecuada es:</p>
+<div class="equation">$$ \mathbf{x}_{t+1} = \mathbf{f}_{\phi(t)}(\mathbf{x}_t, \mathbf{u}_t, \boldsymbol{\eta}_t) $$</div>
+<p>donde $\phi(t)$ indica la fase histórica activa, $\mathbf{u}_t$ son perturbaciones externas y $\boldsymbol{\eta}_t$ representa ruido estructurado. La función $\mathbf{f}$ cambia con la fase. Esto justifica la función <code>assign_coevolution_phase</code>: no asigna un nombre, sino un <strong>índice de régimen dinámico</strong>.</p>
+
+<h2>7. Bifurcaciones y cambio de atractor</h2>
+<p>Sea $\lambda_t$ un parámetro de control institucional o macroeconómico. Un punto de bifurcación ocurre cuando existe $\lambda_c$ tal que una pequeña variación produce un cambio cualitativo en la dinámica:</p>
+<div class="equation">$$ \|\mathbf{f}_{\lambda_c+\epsilon} - \mathbf{f}_{\lambda_c-\epsilon}\| \gg \|\epsilon\| $$</div>
+<p>Equivalentemente:</p>
+<div class="equation">$$ \text{Topología del atractor antes} \neq \text{Topología del atractor después} $$</div>
+<p>La entrada a la UE (2004) y la crisis (2008-2009) funcionan como parámetros de control que modifican restricciones, incentivos, acoplamientos y velocidades de adaptación. Cambian el <strong>paisaje de posibilidades del sistema</strong>.</p>
+
+<p>Un atractor no es solo un "estado final", sino una región del espacio de estados hacia la que el sistema tiende dadas ciertas reglas. Si en una fase el sistema converge a baja apertura y baja velocidad adaptativa, y en otra a alta validación por desempeño, entonces cambió el régimen de estabilidad:</p>
+<div class="equation">$$ \lim_{t\to\infty}\mathbf{x}_t \in A_1 \quad \text{antes}, \qquad \lim_{t\to\infty}\mathbf{x}_t \in A_2 \quad \text{después} $$</div>
+
+<h2>8. Variables trazadoras (emergencia)</h2>
+<p>Las métricas no son "datos sueltos", sino funciones de agregación de configuraciones micro. Si $\sigma_i^{(t)}$ mide orientación externa:</p>
+<div class="equation">$$ GA_t = \frac{1}{N_t}\sum_{i=1}^{N_t}\sigma_i^{(t)} $$</div>
+<p>Si $\rho_i^{(t)}$ mide presencia de aprendizaje adaptativo, la velocidad adaptativa puede definirse como una función no lineal de complementariedades:</p>
+<div class="equation">$$ VAS_t = g\left(\sum_{i=1}^{N_t}\rho_i^{(t)}, \sum_{i \neq j}\rho_i^{(t)}\rho_j^{(t)}w_{ij}\right) $$</div>
+<p>donde $w_{ij}$ representa intensidad de interacción o complementariedad entre objetos. Para el acoplamiento entre el subsistema ATP y la economía eslovena:</p>
+<div class="equation">$$ NCE_t = \frac{\bar{\mathbf{v}}^{ATP}_t \cdot \bar{\mathbf{v}}^{E}_t}{\|\bar{\mathbf{v}}^{ATP}_t\|\,\|\bar{\mathbf{v}}^{E}_t\|} $$</div>
+<p>Esta forma (similitud coseno) mide alineamiento estructural entre subsistemas aunque las escalas absolutas sean distintas.</p>
+
+<h2>9. Comparación entre fases: el sentido de la segmentación</h2>
+<p>Lo relevante no es solo el valor de una variable, sino su variación entre regímenes:</p>
+<div class="equation">$$ \Delta \mathbf{x}_{P_k \to P_{k+1}} = \bar{\mathbf{x}}_{P_{k+1}} - \bar{\mathbf{x}}_{P_k} $$</div>
+<p>Y, más importante, el cambio en la ley de evolución:</p>
+<div class="equation">$$ \mathbf{f}_{P_k} \neq \mathbf{f}_{P_{k+1}} $$</div>
+<p>Esto implica que dos valores iguales de una variable pueden significar cosas distintas en regímenes diferentes. Por ejemplo, un $GA \approx 0.50$ antes y después de la digitalización puede ocultar mecanismos internos distintos: en una fase, apertura regulatoria externa; en otra, autoorganización y validación por desempeño.</p>
+
+<h2>10. Dependencia de trayectoria</h2>
+<p>El estado futuro depende no solo del presente, sino de la historia acumulada:</p>
+<div class="equation">$$ \mathbf{x}_{t+1} = \mathbf{f}(\mathbf{x}_t, \mathbf{x}_{t-1}, \ldots, \mathbf{x}_0; \mathbf{R}_t, \mathbf{u}_t) $$</div>
+<p>Las capacidades de adaptación de 2016-2026 no pueden explicarse solo por condiciones contemporáneas, sino por sedimentaciones previas: apertura regulatoria, shock de crisis, aprendizaje reactivo y consolidación de mecanismos híbridos.</p>
+
+<h2>11. El error de ignorar regímenes</h2>
+<p>Sin particionar el tiempo en regímenes endógenamente justificados, el estimador de cualquier métrica agregada colapsaría observaciones generadas por funciones dinámicas distintas:</p>
+<div class="equation">$$ \mathbb{P}_{2004-2008}(\mathbf{x}) \neq \mathbb{P}_{2009-2015}(\mathbf{x}) \neq \mathbb{P}_{2016-2026}(\mathbf{x}) $$</div>
+<p>Si se ignora esto y se estima una única media global $\bar{\mathbf{x}} = \frac{1}{T}\sum_{t=1}^T \mathbf{x}_t$, se obtiene una representación estadísticamente pobre y teóricamente engañosa, porque borra quiebres estructurales. En términos de sistemas complejos, eso destruye la información más valiosa: el <strong>cambio de atractor</strong>.</p>
+
+<h2>12. Procedimiento resumido (siete pasos)</h2>
+<ol>
+  <li><strong>Identificar la unidad mínima</strong>: cada abstract como $O_i^{(t)}$.</li>
+  <li><strong>Descomponer analíticamente</strong>: acción, objeto, finalidad, contexto, tecnología, regla local, efecto.</li>
+  <li><strong>Codificar vectorialmente</strong>: cada observación → $\mathbf{v}_i^{(t)}$.</li>
+  <li><strong>Asignar a fase coevolutiva</strong>: mediante $\phi(t)$ o <code>assign_coevolution_phase</code>.</li>
+  <li><strong>Agregar por régimen</strong>: $\bar{\mathbf{v}}_{P_k}$.</li>
+  <li><strong>Calcular trazadores globales</strong>: $GA_t$, $HH_t$, $VAS_t$, $NCE_t$.</li>
+  <li><strong>Comparar transiciones entre fases</strong>: $\Delta \mathbf{x}_{P_k \to P_{k+1}}$.</li>
+</ol>
+
+<h2>13. Traducción empírica: tabla de datos observables</h2>
+<p>Distribución de artículos por fase de co-evolución y fuente (economía vs. educación técnico-profesional).</p>
+
+<table>
+  <thead>
+    <tr><th>Fase</th><th>Rango</th><th>N<sub>E</sub></th><th>N<sub>ETP</sub></th><th>N<sub>T</sub></th><th>p<sub>ETP</sub></th><th>r</th><th>Lectura sistémica</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fase 2: Shock / Crisis</td><td>2006–2009</td><td>84</td><td>23</td><td>107</td><td>0.215</td><td>0.274</td><td>Régimen inestable. Lógica económica dominante.</td></tr>
+    <tr><td>Fase 3: Reconfiguración reactiva</td><td>2010–2015</td><td>194</td><td>49</td><td>243</td><td>0.202</td><td>0.253</td><td>Crecimiento sin cambio estructural en la proporción.</td></tr>
+    <tr><td>Fase 4: Maduración digital / Autoorganización</td><td>2016–2026</td><td>502</td><td>193</td><td>695</td><td>0.278</td><td>0.384</td><td>Cambio de régimen: mayor acoplamiento.</td></tr>
+  </tbody>
+</table>
+
+<p>Definiciones:</p>
+<div class="equation">$$ N_T = N_E + N_{ETP}, \quad p_{ETP} = \frac{N_{ETP}}{N_T}, \quad r = \frac{N_{ETP}}{N_E} $$</div>
+
+<p>Diferencias entre fases que muestran el salto estructural hacia la fase 4:</p>
+<div class="equation">$$ \Delta p_{ETP}^{(2 \to 3)} = -0.013, \qquad \Delta p_{ETP}^{(3 \to 4)} = 0.076 $$</div>
+<div class="equation">$$ \Delta r^{(2 \to 3)} = -0.021, \qquad \Delta r^{(3 \to 4)} = 0.131 $$</div>
+
+<p>La fase 2 expresa perturbación; la fase 3, ajuste sin salto; la fase 4, reorganización profunda compatible con reglas híbridas y aprendizaje en tiempo real.</p>
+
+<h2>14. Cierre: la historicidad como operador formal</h2>
+<p>La función <code>assign_coevolution_phase</code> opera como un partición dinámica del tiempo histórico. No clasifica años según una convención cronológica, sino que asigna cada observación a un régimen coevolutivo definido por cambios en los parámetros de control del sistema. Formalmente, introduce una aplicación $\phi: t \mapsto P_k$ que asocia cada instante a una fase $P_k$, donde cada fase posee una ley de evolución $\mathbf{f}_{P_k}$ específica. El análisis gana así historicidad, sensibilidad a dependencias de trayectoria y capacidad para detectar emergencia estructural.</p>
+
+<div class="equation">$$ x_{P_{k+1}} - x_{P_k} = \Delta x_{P_k \to P_{k+1}} $$</div>
+
+<p>El tratamiento del objeto complejo se resume: observaciones heterogéneas → vectores → agrupación por regímenes históricos → variables globales → comparación de transiciones. El resultado no es una descripción estática, sino una <strong>reconstrucción dinámica del proceso coevolutivo</strong>.</p>
+
+<div class="note">
+  <strong>Nota:</strong> Este procedimiento formal fue implementado en Jupyter notebook / python usando librerías numpy, scikit-learn, pandas, numpy, seaborn, plotly. 
+
+  
+
+</div>
+
+</div>
+</body>
+</html>

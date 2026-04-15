@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribución por fase de co-evolución</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            color: #1a2c3e;
+            padding: 2rem;
+        }
+
+        /* contenedor simple, sin bordes decorativos pesados */
+        .table-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        /* estilo de tabla minimalista y técnico */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #d0d8e5;
+            padding: 0.7rem 1rem;
+            vertical-align: top;
+        }
+
+        /* encabezados neutros, sin fondo llamativo */
+        th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #1e3a5f;
+            text-align: center;
+        }
+
+        td {
+            color: #1f2d3d;
+        }
+
+        /* primera columna alineada a la izquierda (fase) */
+        td:first-child, th:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        /* celdas numéricas a la derecha */
+        td:nth-child(2), td:nth-child(3) {
+            text-align: right;
+        }
+
+        /* hover: leve tono celeste claro sobre la fila completa */
+        tbody tr:hover {
+            background-color: #eef4fc;
+        }
+
+        tbody tr:hover td {
+            background-color: #eef4fc;
+        }
+
+        /* segunda tabla (rangos de años) con mismo estilo */
+        .second-table {
+            margin-top: 2rem;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            margin-top: 1rem;
+            color: #2c4c6e;
+            font-family: monospace;
+            letter-spacing: -0.2px;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* nota opcional con estilo técnico */
+        .note {
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #4a627a;
+            margin-top: 1.2rem;
+            border-left: 2px solid #cbdae9;
+            padding-left: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+<div class="table-container">
+    <!-- Tabla 1: Distribución de artículos por fase de co-evolución -->
+    <table>
+        <thead>
+            <tr>
+                <th>coevolution_phase</th>
+                <th>economy</th>
+                <th>education_etp</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Fase_2_Shock_Crisis_Bifurcacion</td>
+                <td>84</td>
+                <td>23</td>
+            </tr>
+            <tr>
+                <td>Fase_3_Reconfiguracion_Reactiva</td>
+                <td>194</td>
+                <td>49</td>
+            </tr>
+            <tr>
+                <td>Fase_4_Maduracion_Digital_Autoorganizacion</td>
+                <td>502</td>
+                <td>193</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- separador sutil -->
+    <hr>
+
+    <!-- Tabla 2: Rango de años por fase -->
+    <div class="section-title">Rango de años por fase</div>
+    <table class="second-table">
+        <thead>
+            <tr>
+                <th>coevolution_phase</th>
+                <th>min</th>
+                <th>max</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Fase_2_Shock_Crisis_Bifurcacion</td>
+                <td>2006</td>
+                <td>2009</td>
+            </tr>
+            <tr>
+                <td>Fase_3_Reconfiguracion_Reactiva</td>
+                <td>2010</td>
+                <td>2015</td>
+            </tr>
+            <tr>
+                <td>Fase_4_Maduracion_Digital_Autoorganizacion</td>
+                <td>2016</td>
+                <td>2026</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        Nota técnica: Distribución de artículos según fase de co-evolución. Datos provenientes de los datasets combinados (economía + educación). 
+        Rango temporal completo 2006-2026.
+    </div>
+</div>
+</body>
+</html>

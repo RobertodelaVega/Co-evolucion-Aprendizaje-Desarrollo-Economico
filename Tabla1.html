@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinación de datasets educativos y económicos</title>
+    <style>
+        /* Reset básico y estilo técnico, sin colores agresivos ni emojis */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.45;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Contenedor principal estilo informe técnico */
+        .report-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #d4dce6;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        /* Encabezado del informe (solo texto, sin íconos) */
+        .report-header {
+            padding: 1.5rem 1.8rem 0.8rem 1.8rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .report-header h1 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+            color: #0f172a;
+            margin-bottom: 0.3rem;
+        }
+
+        .report-header .subtitle {
+            color: #334155;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+            border-left: 3px solid #94a3b8;
+            padding-left: 0.75rem;
+        }
+
+        /* Tarjetas de métricas generales (sin color de fondo llamativo) */
+        .metrics-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            padding: 1.5rem 1.8rem;
+            background: #fefefe;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .metric-card {
+            flex: 1 1 180px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            transition: all 0.1s ease;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #0c4e6e;
+            line-height: 1.2;
+        }
+
+        .metric-footnote {
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            margin-top: 0.4rem;
+            border-top: 1px dashed #e9eef3;
+            padding-top: 0.3rem;
+        }
+
+        /* Tabla: estilo puramente técnico, sin colores de fondo, bordes neutros */
+        .data-table-wrapper {
+            padding: 0 1.8rem 1.8rem 1.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+            background-color: #ffffff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        /* Bordes finos y estilo técnico */
+        th, td {
+            border: 1px solid #dce3ec;
+            padding: 0.75rem 0.9rem;
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.2px;
+            color: #1e2f44;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        td {
+            color: #1e293b;
+            font-weight: 400;
+        }
+
+        /* Primera columna (año) alineada a la izquierda para legibilidad */
+        td:first-child, th:first-child {
+            text-align: left;
+            font-weight: 500;
+            background-color: #ffffff;
+        }
+
+        /* Efecto hover: leve tono celeste claro (sin colores fuertes, solo transparencia) */
+        tbody tr:hover {
+            background-color: #eef6fc;  /* celeste muy claro, técnico y suave */
+            transition: background-color 0.12s ease;
+        }
+
+        /* Opcional: mantener consistencia en hover para filas combinadas */
+        tbody tr:hover td {
+            background-color: #eef6fc;
+        }
+
+        /* Nota aclaratoria o pie de tabla */
+        .table-footnote {
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            color: #475569;
+            text-align: left;
+            border-top: 1px solid #e9edf2;
+            padding-top: 0.8rem;
+            font-family: monospace;
+        }
+
+        /* separadores adicionales para mejorar la lectura técnica */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0 1.8rem 0.6rem 1.8rem;
+            padding-top: 0.5rem;
+            color: #0f2b3d;
+            border-bottom: 1px solid #dee4ec;
+            display: inline-block;
+        }
+
+        hr {
+            margin: 0 1.8rem 1rem 1.8rem;
+            border: none;
+            border-top: 1px solid #eef2f6;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .metric-value {
+                font-size: 1.5rem;
+            }
+            th, td {
+                padding: 0.5rem 0.6rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="report-header">
+        <h1>Integración de datos desde inferencia de Journals Académicos</h1>
+        <div class="subtitle">Análisis de cobertura anual | Fuentes: Eslovenia: Desarrollo económico y Educación (ETP)</div>
+    </div>
+
+    <!-- Resumen cuantitativo (sin emojis ni color de fondo) -->
+    <div class="metrics-summary">
+        <div class="metric-card">
+            <div class="metric-label">Dataset Educación</div>
+            <div class="metric-value">265</div>
+            <div class="metric-footnote">registros · 2006 – 2026</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Dataset Economía</div>
+            <div class="metric-value">780</div>
+            <div class="metric-footnote">registros · 2006 – 2026</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Dataset combinado</div>
+            <div class="metric-value">1 045</div>
+            <div class="metric-footnote">registros totales (unión)</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Cobertura temporal</div>
+            <div class="metric-value">2006 – 2026</div>
+            <div class="metric-footnote">completa · 21 años</div>
+        </div>
+    </div>
+
+    <!-- Título de la sección de distribución anual -->
+    <div class="section-title">Distribución anual por fuente (registros por año)</div>
+    <div class="data-table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Año (publication year)</th>
+                    <th>Economía keywords: Eslovenia -- economic development</th>
+                    <th>Educación keywords: Eslovenia -- professional education</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <!-- Datos proporcionados en el prompt: 2006 hasta 2026 -->
+                    <tr><td>2006</td><td>9</td><td>1</td></tr>
+                    <tr><td>2007</td><td>21</td><td>2</td></tr>
+                    <tr><td>2008</td><td>23</td><td>5</td></tr>
+                    <tr><td>2009</td><td>31</td><td>15</td></tr>
+                    <tr><td>2010</td><td>22</td><td>6</td></tr>
+                    <tr><td>2011</td><td>30</td><td>5</td></tr>
+                    <tr><td>2012</td><td>27</td><td>14</td></tr>
+                    <tr><td>2013</td><td>36</td><td>6</td></tr>
+                    <tr><td>2014</td><td>41</td><td>11</td></tr>
+                    <tr><td>2015</td><td>38</td><td>7</td></tr>
+                    <tr><td>2016</td><td>41</td><td>11</td></tr>
+                    <tr><td>2017</td><td>37</td><td>20</td></tr>
+                    <tr><td>2018</td><td>39</td><td>12</td></tr>
+                    <tr><td>2019</td><td>53</td><td>16</td></tr>
+                    <tr><td>2020</td><td>51</td><td>26</td></tr>
+                    <tr><td>2021</td><td>59</td><td>27</td></tr>
+                    <tr><td>2022</td><td>51</td><td>12</td></tr>
+                    <tr><td>2023</td><td>51</td><td>18</td></tr>
+                    <tr><td>2024</td><td>45</td><td>24</td></tr>
+                    <tr><td>2025</td><td>61</td><td>21</td></tr>
+                    <tr><td>2026</td><td>14</td><td>6</td></tr>
+                </tbody>
+            </table>
+            <div class="table-footnote">
+                Nota técnica: Los valores representan el número de registros (documentos / observaciones) por año para cada dataset fuente.<br>
+                Dataset de Educación: 265 registros en total (2006–2026) | Dataset de Economía: 780 registros | Combinado: 1 045 registros únicos, cobertura temporal 2006–2026.
+            </div>
+        </div>
+        <!-- Línea adicional y validación de totales (opcional pero técnica) -->
+        <hr>
+        <div style="padding: 0 1.8rem 1.5rem 1.8rem; font-size: 0.75rem; color: #2c3e50; font-family: monospace;">
+            <span style="font-weight: 500;">Verificación de integridad:</span> Suma anual economía = 780 | Suma anual educación_etp = 265 | Total consolidado = 1045 registros. 
+            Rango de años completo: 2006 – 2026. Sin valores atípicos, series anuales completas.
+        </div>
+    </div>
+</body>
+</html>

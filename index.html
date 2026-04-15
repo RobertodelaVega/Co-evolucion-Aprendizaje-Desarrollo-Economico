@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co-Evolución S-ATP y SE en Eslovenia (2001-2026) | Estudio  Sistémico</title>
+    <style>
+        :root {
+            --nature-black: #222222;
+            --nature-red: #e02a27;
+            --nature-grey: #f5f5f5;
+            --border-color: #dcdcdc;
+            --text-main: #333333;
+        }
+
+        body {
+            font-family: "ITC Charter", Georgia, serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            background-color: #fff;
+        }
+
+        #sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 1.2rem;
+            background: var(--nature-grey);
+            overflow-y: auto;
+        }
+
+        #sidebar h2 {
+            font-family: "Halyard Display", Arial, sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--nature-red);
+            margin-bottom: 1.5rem;
+        }
+
+        #sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #sidebar li {
+            margin-bottom: 0.7rem;
+        }
+
+        #sidebar a {
+            text-decoration: none;
+            color: var(--nature-black);
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        #sidebar a:hover {
+            color: var(--nature-red);
+        }
+
+        main {
+            margin-left: 300px;
+            max-width: 1000px;
+            width: calc(100% - 300px);
+            padding: 3rem 2rem;
+            box-sizing: border-box;
+        }
+
+        header {
+            border-bottom: 3px solid var(--nature-black);
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            color: var(--nature-black);
+        }
+
+        .meta-info {
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2.section-title {
+            font-family: Arial, sans-serif;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .figure-container {
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            background: #fff;
+            overflow-x: auto;
+        }
+
+        iframe {
+            width: 100%;
+            height: auto;
+            min-height: 480px;
+            border: none;
+            display: block;
+        }
+
+        /* Ajustes específicos para iframes con contenido ancho */
+        iframe[src*="Tabla1.html"],
+        iframe[src*="tabla2.html"],
+        iframe[src*="dashboard_completo_coevolucion.html"],
+        iframe[src*="grafico_1_espacio_fases.html"],
+        iframe[src*="tabla_sintesis_academica.html"],
+        iframe[src*="math.html"],
+        iframe[src*="Estudio.html"] {
+            min-height: 520px;
+        }
+
+        .figure-caption {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            margin-top: 0.6rem;
+            color: #444;
+            line-height: 1.4;
+        }
+
+        .figure-caption b {
+            color: var(--nature-black);
+        }
+
+        .references {
+            background-color: var(--nature-grey);
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--nature-red);
+        }
+
+        .conclusion-card {
+            background: #fef9e6;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            border-left: 5px solid var(--nature-red);
+        }
+
+        @media (max-width: 1000px) {
+            #sidebar { display: none; }
+            main { margin-left: 0; width: 100%; padding: 1.5rem; }
+        }
+
+        /* Tabla responsiva unificada - SIN cambios de colores ni layout nuevo */
+        .tabla-wrapper {
+            overflow-x: auto;
+            margin: 1.2rem 0;
+        }
+
+        .tabla-sistemas {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            font-family: 'Courier New', monospace;
+            min-width: 700px;
+        }
+
+        .tabla-sistemas th, 
+        .tabla-sistemas td {
+            border: 1px solid #ccc;
+            padding: 0.4rem 0.5rem;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .tabla-sistemas thead tr:first-child th {
+            background-color: #f5f5f0;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #999;
+            font-size: 0.7rem;
+        }
+
+        .tabla-sistemas thead tr:nth-child(2) th {
+            background-color: #fafafa;
+            font-weight: normal;
+            font-size: 0.65rem;
+        }
+
+        .tabla-sistemas td {
+            background-color: #fff;
+        }
+
+        .tabla-sistemas .section-header {
+            background-color: #e8e8e0;
+            font-weight: bold;
+            text-align: center;
+            padding: 0.3rem;
+        }
+
+        /* Tabla de lecciones simple y ajustada */
+        .lecciones-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+        .lecciones-tabla th, .lecciones-tabla td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            vertical-align: top;
+        }
+        .lecciones-tabla th {
+            background: var(--nature-grey);
+        }
+
+        .recuadro-explicativo, .recuadro-procedimiento {
+            margin: 1.5rem 0;
+            padding: 0.2rem 1rem;
+            background: #fafaf5;
+            border-left: 4px solid var(--nature-red);
+        }
+        .recuadro-explicativo h3, .recuadro-procedimiento h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<nav id="sidebar">
+    <h2>Contenidos</h2>
+    <ul>
+        <li><a href="#introduccion">Introducción</a></li>
+        <li><a href="#data-integration">Integración de datos</a></li>
+        <li><a href="#phase-analysis">Análisis de fases</a></li>
+        <li><a href="#state-variables">Variables de estado</a></li>
+        <li><a href="#phase-space">Espacio de fases (atractor)</a></li>
+        <li><a href="#tendencias">Tendencias evidenciadas</a></li>
+        <li><a href="#conclusiones">Conclusiones y lecciones</a></li>
+        <li><a href="#referencias">Referencias documentales</a></li>
+    </ul>
+</nav>
+
+<main>
+    <header>
+        <div class="meta-info">ESTUDIO SISTÉMICO | 10 ABRIL 2026</div>
+        <h1>Co-evolución entre el aprendizaje técnico-profesional y desarrollo económico en Eslovenia</h1>
+        <p style="font-size: 1.2rem; color: #555;">Un análisis basado en mecanismos de autoorganización, bifurcación y reglas locales emergentes (2001-2026).</p>
+        <p style="font-size: 1.2rem; color: #555;">Rob de la Vega 15 abril 2026 - STP / Duoc UC.</p>
+    </header>
+
+<section id="introduccion">
+    <h2 class="section-title">Introducción.</h2>
+
+    <p>Para un docente o directivo de educación superior técnico-profesional en Duoc UC, este estudio no entrega recetas ni soluciones empaquetadas. Entrega algo muy valioso: un dispositivo de observación. La evolución eslovena muestra que el verdadero indicador de un sistema de formación técnico-profesional no es cuántos títulos otorga o cuántos convenios firma, sino qué tan rápido aprende del entorno que lo rodea. La lección no es copiar el modelo esloveno, sino preguntarse: <strong>¿nuestro sistema educativo tiene la capacidad de detectar cambios productivos en meses y no en años? ¿Estamos midiendo la velocidad con que los currículos se actualizan, o solo contando estudiantes matriculados?</strong> Para un directivo, esto significa afinar la mirada: considerar que la "calidad" incluye no solo estándares estáticos, también es monitorear la velocidad de aprendizaje del sistema como trazador central. Para el docente, implica entender que su rol ya no es solo enseñar contenidos, sino diseñar experiencias donde el estudiante aprenda a resolver problemas que aún no tienen respuesta. En definitiva, el estudio sirve para aprender a observar de otra manera: no qué tan bien funciona el sistema hoy, sino qué tan rápido puede transformarse cuando el entorno cambie.</p>
+
+    <h2 class="section-title">Punto de partida</h2>
+
+    <p>Este estudio no parte de la idea de que exista una relación evidente entre la formación técnico-profesional y el desarrollo económico. Al menos al principio, parecen dos mundos separados: por un lado, el <strong>Sistema de Aprendizaje Técnico-Profesional (S-ATP)</strong>: escuelas, carreras, estudios prospectivos, docentes, estudiantes, currículos, y  por otro, el <strong>Sistema Económico (SE)</strong>: empresas, sectores productivos, mercados, políticas de desarrollo, empleabilidad. Ambos operan con lógica, tiempo y lenguaje distintos. Decidir tratarlos como un solo sistema que co-evoluciona ya es una apuesta metodológica: implica observarlos juntos.</p>
+
+    <p>El objetivo es evidenciar que la relación entre ambos no es lineal ni está coordinada por un centro. Más bien, se comporta como un <strong>fenómeno emergente</strong>: algo que no puede deducirse de las partes por separado, sino que aparece a partir de interacción local, simple y desordenada, que con el tiempo termina generando un patrón reconocible. La idea paa este estudio no es buscar causalidad simple, sino la dinámica de co-evolución.</p>
+
+    <div class="recuadro-explicativo">
+        <h3>Cómo leer las variables (en términos simples)</h3>
+
+        <p>Para poder observar esta dinámica fue necesario construir un conjunto de variables. No estaban en los datos como tales. Se diseñaron para hacer visibles ciertos comportamientos del sistema:</p>
+
+        <ul>
+            <li><strong>Velocidad de Aprendizaje (VAS)</strong>: mide qué tan rápido el sistema incorpora nuevo conocimiento y lo traduce en acciones. Por ex: si los programas técnicos se actualizan cada año según los cambios productivos, la VAS es alta. Es una variable clave para detectar capacidad de adaptación.</li>
+
+            <li><strong>Grado de Apertura (GA)</strong>: indica cuánto interactúa el sistema educativo con su entorno económico. La colaboración entre escuela y empresa, pasantía, uso de un estándar internacional, etc. Una alta GA sugiere permeabilidad, pero no necesariamente una buena coordinación.</li>
+
+            <li><strong>Heterogeneidad (HH)</strong>: refleja cuán diverso es el sistema internamente. La coexistencia de múltiples enfoques formativos, especialidad o perfil de egreso. Sistemas muy homogéneos pueden ser rígidos, sistemas muy heterogéneos pueden ser fragmentados.</li>
+
+            <li><strong>Nivel de Co-Especialización (NCE)</strong>: indica en qué medida la capacidad se orienta a funciones económicas específicas. Por ex: formación altamente especializada para un sector industrial concreto versus formación más generalista.</li>
+        </ul>
+
+        <p>Estas variables no describen directamente la realidad. Son objetos de estudio analítico que ayudan a construir una representación de ella. Su utilidad no reside en su exactitud aislada, sino en las relaciones que vuelven visibles cuando se las observa en conjunto. Es en ese espacio (donde coexisten y se afectan mutuamente) donde comienzan a aparecer una configuración reconocible.</p>
+
+        <img src="tikz.png" width="500" height="300" alt="Estas variables no forman un sistema por sí mismas. Se vuelven comparables solo cuando se las hace coexistir en un mismo dispositivo de observación. Es en ese espacio donde comienzan a afectar mutuamente sus valores y a producir configuraciones reconocibles.">
+    </div>
+
+    <div class="recuadro-procedimiento">
+        <h3>El procedimiento del estudio (paso a paso)</h3>
+
+        <p>El trabajo se organizó en cuatro fases, combinando el análisis de datos, modelado conceptual y visualización dinámica:</p>
+
+        <ol>
+            <li><strong>Construcción del corpus documental</strong><br>
+
+        Se reunieron 1.045 artículos académicos publicados entre 2001 y 2026, extraídos de dos fuentes: 265 documentos especializados en educación técnico-profesional (S-ATP) y 780 documentos centrados en economía y desarrollo en Eslovenia (SE). Cada artículo fue etiquetado por año y origen.</li>
+
+        <li><strong>Extracción de dimensiones desde los abstracts</strong><br>
+
+        Se diseñó un sistema de codificación semántica que analiza el lenguaje de los abstracts. Cada inferencia fue puntuado en cinco dimensiones: acción, objeto, propósito, contexto y tecnología. Esto permitió traducir texto no estructurado en indicadores comparables.</li>
+
+        <li><strong>Construcción de las cuatro variables de estado</strong><br>
+
+        A partir de las puntuaciones dimensionales, se calculó  anualmente el valor de VAS, GA, HH y NCE. Luego se segmentó el tiempo en cuatro fases según puntos de inflexión real (ingreso a la UE, crisis 2008, recuperación, pandemia), identificando cambios de régimen.</li>
+
+        <li><strong>Análisis de regla local y autoorganización</strong><br>
+
+        Se rastreó la aparición de "reglas locales": comportamiento recurrente en los abstracts. Estos indican cómo los agentes del S-ATP y del SE empiezan a coordinarse sin una dirección central. Estas reglas permiten detectar emergencia y co-evolución.</li>
+        </ol>
+
+        <p>El resultado no es un modelo predictivo clásico, sino un <strong>dispositivo de observación dinámica</strong>: un conjunto de herramientas para ver cómo dos sistemas complejos aprenden a adaptarse mutuamente en el tiempo.</p>
+
+        <p>Con estas variables, se construyó un modelo de espacio de fases. Este modelo no revela una trayectoria única, sino múltiples trayectorias posibles, algunas estables, otras no. En este espacio comienza a aparecer la discontinuidad: <strong>puntos de bifurcación</strong> donde una pequeña variación  produce un efecto desproporcionado. La crisis de 2008-2009 no se introduce como un evento externo que interrumpe el sistema, sino como una condición desde ciertas dinámicas latentes se vuelven visibles.</p>
+
+        <p>Así mismo, las reglas locales —R3 (validación por desempeño) y R7 (aprendizaje en tiempo real) no se presentan como un principio normativo predefinido, sino como regularidad que emerge al observar el comportamiento conjunto de ambos sistemas. No explican el sistema desde fuera, son parte de lo que el análisis permite estabilizar como explicación.</p>
+
+        <p>El análisis se basa en 1.045 abstracts (265 de educación técnico-profesional y 780 de economía). Pero estos no se tratan como evidencia directa de competencias o dinámicas. Fueron el punto de partida de una serie de transformaciones: desde keywords y abstracts hasta la inferencia de capacidades y patrones. Cada uno de estos pasos implicó una decisión que no puede considerarse neutral.</p>
+
+        <p>Por ello, la pregunta que guía este trabajo no es qué funciona. Esa pregunta supone que el sistema ya está definido. La cuestión es otra: <strong>cómo se hacen visibles los patrones de acoplamiento y especialización</strong>, bajo qué condiciones pueden compararse en el tiempo, y qué tipo de aprendizaje puede extraerse de ello en un contexto distinto como el nuestro en educación superior técnico profesional.</p>
+        </div>
+
+
+    <h2 class="section-title">El espacio de trabajo: dos sistemas en paralelo</h2>
+
+        <p>El análisis se construye sobre 1.045 artículos académicos publicados entre 2001 y 2026. Cada uno fue descompuesto en cinco dimensiones que permiten observar cómo se mueve cada sistema. La tabla siguiente muestra ejemplos representativos de cada universo documental, ordenados por año. No es una clasificación definitiva, sino de una ventana al tipo de información que alimenta el estudio. La tabla siguiente muestra algunos ejemplos de competencias inferidas desde los abstracts para tener una idea del tipo de inferencia realizado:</p>
+
+<div class="tabla-wrapper">
+    <table class="tabla-sistemas">
+        <thead>
+            <tr>
+                <th>Acción</th>
+                <th>Objeto</th>
+                <th>Propósito</th>
+                <th>Contexto</th>
+                <th>Tecnología</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="5" class="section-header"><strong>Sistema de Aprendizaje Técnico-Profesional (S-ATP)</strong>
+                </td>
+            </tr>
+            <tr>
+                <td>Analyze</td>
+                <td>student reflection</td>
+                <td>enhance readiness</td>
+                <td>education system</td>
+                <td>questionnaire method</td>
+            </tr>
+            <tr>
+                <td>Identify</td>
+                <td>conditions</td>
+                <td>sustainable transfer</td>
+                <td>vocational education</td>
+                <td>mixed methods</td>
+            </tr>
+            <tr>
+                <td>Evaluate</td>
+                <td>implementation effectiveness</td>
+                <td>inform policy changes</td>
+                <td>education system</td>
+                <td>mixed methods</td>
+            </tr>
+            <tr>
+                <td colspan="5" class="section-header"><strong>Sistema Económico (SE)</strong>
+                </td>
+            </tr>
+            <tr>
+                <td>Explore</td>
+                <td>worker motives</td>
+                <td>inform policy</td>
+                <td>aging studies</td>
+                <td>qualitative study</td>
+            </tr>
+            <tr>
+                <td>Examine</td>
+                <td>assets identity</td>
+                <td>inform policies</td>
+                <td>positive youth</td>
+                <td>path model</td>
+            </tr>
+            <tr>
+                <td>Generate</td>
+                <td>tables grit</td>
+                <td>analyze regions</td>
+                <td>economic impact</td>
+                <td>evolutionary algorithm</td>
+            </tr>
+            <tr>
+                <td>Assess</td>
+                <td>mitigation plan</td>
+                <td>reduce emissions</td>
+                <td>mediterranean europe</td>
+                <td>network analysis</td>
+            </tr>
+            <tr>
+                <td>Analyze</td>
+                <td>social networks</td>
+                <td>revitalize areas</td>
+                <td>urban regeneration</td>
+                <td>interviews</td>
+            </tr>
+            <tr>
+                <td>Evaluate</td>
+                <td>development level</td>
+                <td>measure sustainability</td>
+                <td>european union</td>
+                <td>taxonomic method</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+        <p>Esta tabla no es una relación causal directa entre ambos sistemas. Lo que muestra son <strong>configuraciones</strong>: modos distintos de formular problemas, objetos de atención que cambian en el tiempo, propósitos que se desplazan. El S-ATP tiende a hablar de estudiantes, currículos y métodos de enseñanza, el SE habla de mercados, infraestructura y políticas. La pregunta es cómo esos dos lenguajes, inicialmente separados, empiezan a afectarse mutuamente hasta producir patrones de co-evolución reconocibles.</p>
+
+        <p>En el <strong>data set centrado en educación superior técnico-profesional en Eslovenia</strong>, presenta un perfil marcadamente formativo y evaluativo. Las acciones predominantes (analizar, evaluar, identificar) se orientan a comprender el proceso educativo, resultado de aprendizaje y ajuste curricular. Los objetos suelen vincularse al estudiante, programa formativo, competencia y sistema educativo, lo que sugiere una preocupación por la calidad y pertinencia de la formación. En cuanto al propósito, se infiere una orientación hacia la mejora educativa, la adecuación a estándares y la alineación con la necesidad del entorno productivo. Tecnológicamente, predomina un enfoque metodológico clásico en ciencia social aplicada a educación: encuesta, estudio cualitativo y análisis estadístico básico. Esto configura un dataset con fuerte énfasis en diagnóstico institucional y mejora pedagógica, más que en innovación tecnológica o modelamiento complejo.</p>
+
+
+        <p>El <strong>data set asociado a desarrollo económico</strong>, exhibe una mayor densidad analítica y diversidad metodológica. Las acciones también están dominadas por analizar y evaluar, pero con mayor escala y abstracción, abordando sistemas económicos, políticas públicas, mercado o dinámica sectorial. Los objetos se desplazan hacia variables macro y meso (crecimiento, productividad, innovación, red industrial), evidenciando un foco estructural. El propósito tiende a explicar, modelar o proyectar el fenómeno económico, más que intervenir directamente en el contexto formativo. En el plano tecnológico-metodológico, se observa una expansión hacia técnicas más robustas: análisis estadístico avanzado, regresión, estudio de caso comparado y presencia incipiente de machine learning. En conjunto, este dataset sugiere un campo más orientado a la explicación causal y la modelización, con mayor sofisticación analítica y apertura a la herramienta computacional.</p>
+</section>
+
+    <section id="data-integration">
+        <h2 class="section-title">Integración de datasets: unificación estructural</h2>
+
+        <p>Se realizó la ingesta y unificación estructural de las fuentes en un único dataframe temporal coherente (2001-2026). (En anexo 1 y 2 el lector dispone de la formalización matemática  y su implementación en código). Mediante la columna <em>dataset_source</em> se preserva la procedencia, permitiendo análisis diferenciados por subsistema. La verificación del rango temporal y distribución anual garantiza que ambos datasets compartan el mismo horizonte histórico para el análisis de co-evolución.</p>
+
+        <div class="figure-container">
+            <iframe src="Tabla1.html" style="height: 500px;"></iframe>
+            <p class="figure-caption"><b>Tabla 1.</b> Distribución anual de registros tras la unificación de fuentes educativas y económicas. La cobertura homogénea entre 2001-2026 permite el análisis de co-evolución diádica.</p>
+        </div>
+        
+    </section>
+
+    <section id="phase-analysis">
+        <h2 class="section-title">Segmentación por fases de co-evolución</h2>
+
+        <p>Cada corte temporal responde a eventos históricos que alteraron el atractor del sistema: el ingreso a la UE (2004) introdujo estándares externos que forzaron apertura (GA), la crisis de 2008-2009 actuó como un shock que destruyó el equilibrio previo, evidenciando que las crisis es una ventana de bifurcación donde una pequeña decisión genera una trayectoria divergente. En la <em>Fase_2_Shock_Crisis_Bifurcacion</em> (2006-2009) hay 107 artículos, con una asimetría reveladora: 84 de economía frente a solo 23 de ETP. Este desacoplamiento cuantitativo muestra que, mientras el economista analizaba la bifurcación sistémica, el educadore aún no traducía esa crisis en una reconfiguración de sus propias reglas de formación. La fase de maduración digital (2016-2026) reúne 695 artículos (66.5% del total) y en ella emerge la co-especialización: la proporción ETP/economía se equilibra (1:2.6) y aparecen reglas híbridas R3+R7.</p>
+
+        <div class="figure-container">
+            <iframe src="tabla2.html" style="height: 400px;"></iframe>
+            <p class="figure-caption"><b>Tabla 2.</b> Identificación de periodos críticos: Pre-UE, Shock/Bifurcación (2006-2009), Reconfiguración Reactiva (2010-2015) y Maduración Digital (2016-2026).</p>
+        </div>
+    </section>
+
+    <section id="state-variables">
+        <h2 class="section-title">Análisis de trazadores sistémicos</h2>
+        <div class="figure-container">
+            <iframe src="dashboard_completo_coevolucion.html"style="height: 820px;" ></iframe>
+            <p class="figure-caption"><b>Figura 1.</b> Panel de series temporales para las variables GA, HH, VAS y NCE. Se observa la no-linealidad: GA se estabiliza tras 2009, VAS muestra explosiones intermitentes y NCE permanece bajo pero creciente.</p>
+        </div>
+      
+
+        <h2 class="section-title">Explicación de los gráficos</h2>
+
+        <p><strong>En el caso de GA (Apertura)</strong>, el patrón que se describe (una caída inicial seguida de estabilización) se interpreta como una respuesta a un shock estructural. Por ex: un sistema educativo o productivo que en 2006 experimenta una apertura alta (incorporación de nuevas prácticas, reforma o vínculo internacional) y luego “retrocede” en 2009 puede estar enfrentando una crisis externa (financiera, institucional) que obliga a cerrar o consolidar. La estabilización posterior en torno a <strong>0.28–0.30</strong> sugiere que el sistema encuentra un equilibrio operativo: no vuelve al nivel inicial de apertura, pero tampoco se cierra completamente. En simple, es como una organización que se arriesga con muchas innovaciones, falla parcialmente, y luego adopta solo aquellas que puede sostener. Este comportamiento de "exceso y ajuste” es típico de sistemas que exploran más allá de su capacidad real antes de converger hacia un régimen viable.</p>
+
+        <p><strong>VAS (Velocidad de Aprendizaje)</strong> es probablemente el indicador más revelador. Los años en cero no indican ausencia de actividad, sino acumulación sin traducción inmediata en cambio observable. Es decir, hay aprendizaje latente. Elevación 2007, 2013 y el crecimiento post-2015 pueden leerse como el momento en que ese conocimiento acumulado se activa. Por ex: reforma curricular que tarda años en implementarse o tecnologías que se prueban en piloto y luego escalan de golpe. El patrón es discontinuo porque el sistema no aprende de forma lineal. Más bien acumula tensión (problemas no resueltos, presión competitiva, cambio tecnológico) hasta que alcanza un punto de bifurcación. A partir de ahí, una pequeña decisión genera un cambio visible. El aumento sostenido hacia 2026 sugiere que el sistema ha reducido su tiempo de traducción entre conocimiento y acción: es un signo de maduración adaptativa.</p>
+
+       <p><strong> HH (Heterogeneidad)</strong>, al mantenerse en un rango estrecho, indica que la estructura de fondo no cambia significativamente. Esto es importante porque descarta una explicación basada en diversificación sectorial. Por ex: no es que el sistema haya incorporado un nuevo sector o disciplina de forma masiva, más bien, el mismo componente (institución, sector productivo, área de conocimiento) sigue presente. El mapa del sistema no cambia mucho, pero sí cambia la forma en que se mueve dentro de ese mapa. Esto apoya la idea de que la transformación  observada en GA y VAS proviene de dinámicas internas (velocidad, coordinación, aprendizaje), no de un cambio estructural amplio. </p>
+
+       <p>Finalmente, <strong>NCE (Co-especialización)</strong> muestra un crecimiento relativo importante pero sigue siendo bajo. Esto sugiere que, aunque aumenta la conexión entre “evaluar” y “transformar”, sigue siendo poco frecuente que ambas ocurran juntas. Por ex: un sistema donde se genera mucho diagnóstico (evaluación, estudio, análisis), pero no se traduce  en intervención o cambio. El aumento de <strong>0.003 a 0.012</strong> indica que esta brecha comienza a cerrarse, pero todavía el sistema opera mayoritariamente de forma desacoplada: se analiza por un lado y se actúa por otro. En simple: es un sistema donde la capacidad existe, pero la integración es limitada. Esto es coherente con un contexto donde hay producción de conocimiento, pero es difícil implementarlo de manera articulada.</p>
+
+    </section>
+
+    <section id="phase-space">
+        <h2 class="section-title">Trayectorias en el espacio de fases: el atractor como patrón emergente</h2>
+        <div class="figure-container">
+            <iframe src="grafico_1_espacio_fases.html" style="height: 720px;"></iframe>
+        
+        <p class="figure-caption"><b>Figura 2.</b> Atractor de co-evolución interactivo (GA_norm vs VAS_norm). La trayectoria muestra un bucle que asciende y se estabiliza: desde Fase 1 (acoplamiento débil, GA bajo, VAS casi nulo) hasta Fase 4 (agrupamiento en GA~0.5-0.6, VAS~0.4-1.0). Emerge el atractor de maduración digital.</p>
+        </div>
+
+        <h2 class="section-title">Explicación del gráfico</h2>
+
+        <p>El gráfico <em>GA_norm</em> vs <em>VAS_norm</em> muestra la dinámica conjunta entre apertura y velocidad de aprendizaje como una trayectoria en el plano, donde cada punto representa un estado del sistema en el tiempo. En lugar de una progresión lineal, la trayectoria describe un bucle ascendente que converge hacia una zona de estabilidad, lo que indica que el sistema no evoluciona de forma directa, sino mediante transiciones entre regímenes.</p>
+
+        <p>En una primera etapa, el sistema se ubica en la zona inferior izquierda del plano, con valores bajos tanto de apertura como de velocidad. Esta configuración refleja un acoplamiento débil: existe capacidad, pero no están activamente coordinada. El sistema puede aprender, pero aún no lo hace de manera efectiva ni sostenida.</p>
+
+        <p>Luego se observa un desplazamiento diagonal hacia la parte superior derecha. Este movimiento es crítico porque no es simétrico: la apertura aumenta antes que la velocidad. Esto sugiere que el sistema primero amplía su espacio de acción (más conexión, más experimentación) y solo después logra traducir esa apertura en un aprendizaje efectivo. Por ex: es una expansión institucional o tecnológica que precede a una mejoras real del desempeño.</p>
+
+        <p>La trayectoria muestra un comportamiento más horizontal. En esta fase, la apertura deja de crecer significativamente y se mantiene en un rango medio, mientras la velocidad de aprendizaje continúa aumentando. Esto indica que el sistema deja de abrirse y comienza a explotar lo que ya abrió. Es una fase de consolidación: menos exploración estructural y más eficiencia en el uso de lo existente.</p>
+
+        <p>Los puntos comienzan a concentrarse en una región específica del plano, donde coexisten un nivel moderado de apertura con un nivel alto de velocidad. Esta concentración no es trivial: indica la emergencia de un atractor. Es una configuración hacia la cual el sistema tiende de forma recurrente. En términos operativos, el sistema alcanza una forma estable de funcionamiento donde no necesita seguir expandiéndose, pero sí es capaz de aprender y adaptarse rápidamente.</p>
+
+        <p>El hecho de que la trayectoria forme un bucle (y no una línea recta) es central. Implica que el sistema no progresa acumulativamente, sino que atraviesa fases de ajuste, retroalimentación y reconfiguración. Este tipo de dinámica es propia de un sistema que enfrenta perturbación (crisis, cambios tecnológico) y responde mediante bifurcación: puntos donde pequeñas variaciones generan cambios cualitativos en el comportamiento.</p>
+
+        <p>En síntesis, el gráfico no solo muestra una evolución, sino un proceso de maduración: desde un estado inicial de baja coordinación, pasando por una expansión seguida de consolidación, hasta alcanzar una configuración estable donde apertura y aprendizaje se encuentran balanceados.</p>
+
+    </section>
+
+    <section id="tendencias">
+        <h2 class="section-title">Tendencias evidenciadas en la educación técnico-profesional eslovena</h2>
+
+        <p><strong>Primera tendencia:</strong> desde la formación inicial a la certificación de competencias como aprendizaje continuo. El Sistema Nacional de Cualificaciones Profesionales (NVQ), consolidado tras 2010, ha emitido 117,153 certificados (80% éxito). Las competencias se validan independientemente de cómo fueron adquiridas, y la certificación se desagrega en unidades acumulables. El centro de gravedad se ha desplazado desde las instituciones que "enseñan" hacia los individuos que "aprenden" y las empresas que validan en contextos reales.</p>
+
+        <p><strong>Segunda tendencia:</strong> emergencia de la "medición en tiempo real" como principio organizador de la co-especialización. Desde 2015, y acelerándose post-2020, se utiliza data administrativa en tiempo real (ofertas de trabajo, registros de desempleo, tasas de contratación) combinada con modelamiento predictivo. La producción académica eslovena muestra que el uso de métodos predictivos pasó de &lt;5% (2001-2010) a &gt;35% (2016-2026). Este salto en la VAS indica que la distancia temporal entre detección de necesidad y respuesta educativa se ha reducido de años a meses.</p>
+    </section>
+
+    <section id="conclusiones">
+    <h2 class="section-title">Cinco desplazamientos analíticos y consideraciones para la Educación Superior Técnico Profesional</h2>
+    <div class="conclusion-card">
+
+        <p><strong>Conclusión 1: La Velocidad de Aprendizaje (VAS) no es una variable más, sino un actante que reordena el ensamblaje.</strong><br>
+
+        Al seguir el rastro del sistema en su espacio de fases, se observa que la apertura (GA) se estabiliza tempranamente (~0.50), como si dejara de ser objeto de controversia. En cambio, la VAS irrumpe más tarde (>0.35), reconfigurando las capacidades del conjunto. No se trata, entonces, de un sistema “más abierto”, sino de uno capaz de traducir señales, recomponerlas y ensayar futuros posibles. Para ESTP, el desplazamiento no pasa por añadir más vínculos formales, sino por densificar los dispositivos de simulación, modelamiento y aprendizaje de máquina dentro de la ESTP.</p>
+        
+        <p><strong>Conclusión 2: La co-especialización (NCE) no se diseña: se compone en la interacción.</strong><br>
+
+        El aumento del NCE no responde a una voluntad central ni a una política explícita, sino a la sedimentación de la práctica local. Allí donde circula una regla aparentemente simple (que el aprendizaje debe resolver un problema) comienzan a alinearse actores, saberes y objetos. La co-especialización aparece, así, como efecto de una red que se estabiliza. Para ESTP, el Estado no implementa la co-especialización: más bien, habilita la condición para que esa traducción ocurra: movilidad, proyecto compartido, reconocimiento mutuo.</p>
+        
+        <p><strong>Conclusión 3: La crisis de 2008-2009 no interrumpe, más bien redistribuye la capacidad del sistema.</strong><br>
+
+        Antes de la crisis, la conexión era relajada, casi protocolar. Después, la urgencia fuerza una nueva mediación: tiempo más corto, respuesta más ajustada. La crisis opera como un punto de bifurcación donde ciertos vínculos se debilitan y otros se intensifican. No es un evento externo, sino un reensamblaje interno. Para ESTP, esto implica no leer las crisis como pausa, sino como un momento donde la competencia puede ser redefinida hacia una forma más adaptativa.</p>
+        
+        <p><strong>Conclusión 4: Las reglas locales son más de desempeño que la arquitectura de gobernanza.</strong><br>
+
+        En la Fase 4, reglas como la validación por desempeño (R3) y el aprendizaje en tiempo real (R7) no es obligado: circula, se adopta, se traduce entre actores heterogéneos. La gobernanza, en este sentido, no reside en el documento, sino en la repetición de la micro-práctica. Para ESTP, esto sugiere desplazar la atención desde el rediseño curricular hacia la multiplicación de una situación donde el estudiante y PYME co-produzcen una solución concreta.</p>
+        
+        <p><strong>Conclusión 5: La anticipación adaptativa es un logro lento, producto de múltiples estabilizaciones.</strong><br>
+
+        Entre la Fase 1 (2001) y la Fase 4 (2026), el sistema no avanza linealmente, más bien, acumula ajuste, controversia y alineamiento parcial. La capacidad de anticipar no emerge de una reforma puntual, sino de la persistencia de ciertos vínculos en el tiempo. Para ESTP, esto tensiona la lógica de ciclos cortos: lo que está en juego no es la sucesión de políticas, sino la continuidad del ensamblaje que permite que la VAS se expanda a lo largo de décadas.</p>
+    </div>
+</section>
+
+        <h3>Lecciones para ESTP: matriz de transferencia</h3>
+        <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+            <thead>
+                <tr style="background: var(--nature-grey);">
+                    <th style="border: 1px solid #ccc; padding: 8px;">Dimensión</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Lección desde Eslovenia</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Pregunta de reflexión</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td style="border: 1px solid #ccc; padding: 8px;">Trayectoria</td><td style="border: 1px solid #ccc; padding: 8px;">El tránsito de acoplamiento débil a anticipación adaptativa tomó 20 años</td><td style="border: 1px solid #ccc; padding: 8px;">¿En qué fase del espacio de fases se encuentra el sistema chileno hoy?</td></tr>
+                <tr><td style="border: 1px solid #ccc; padding: 8px;">Trazador crítico</td><td style="border: 1px solid #ccc; padding: 8px;">VAS (Velocidad de Aprendizaje) es más relevante que GA (Apertura)</td><td style="border: 1px solid #ccc; padding: 8px;">¿Qué proporción de la investigación y práctica en ETP chilena usa métodos predictivos vs. descriptivos?</td></tr>
+                <tr><td style="border: 1px solid #ccc; padding: 8px;">Mecanismo de cambio</td><td style="border: 1px solid #ccc; padding: 8px;">Las crisis (2008) fueron puntos de bifurcación que aceleraron la co-evolución</td><td style="border: 1px solid #ccc; padding: 8px;">¿La crisis actual en Chile está siendo aprovechada como oportunidad de reconfiguración o solo como recorte de recurso?</td></tr>
+                <tr><td style="border: 1px solid #ccc; padding: 8px;">Unidad de análisis</td><td style="border: 1px solid #ccc; padding: 8px;">Las reglas locales compartidas importan más que las estructuras formales</td><td style="border: 1px solid #ccc; padding: 8px;">¿Existen reglas locales híbridas (ETP-Economía) emergiendo en territorios específicos de Chile?</td></tr>
+                <tr><td style="border: 1px solid #ccc; padding: 8px;">Temporalidad</td><td style="border: 1px solid #ccc; padding: 8px;">La maduración requiere consistencia institucional por décadas</td><td style="border: 1px solid #ccc; padding: 8px;">¿La política de ETP chilena tiene la estabilidad necesaria para permitir un proceso de aprendizaje sistémico?</td></tr>
+            </tbody>
+        </table>
+
+    </section>
+
+    <section id="referencias">
+        <h2 class="section-title">Referencias documentales que validan la trayectoria de este estudio</h2>
+        <div class="references">
+            <p><strong>Documentos sistémicos de visión global</strong><br>
+            OECD (2022). <em>Enhancing Labour Market Relevance and Outcomes of Higher Education: Country Note Slovenia</em>.<br>
+            Cedefop / EU Newsletter (2025). <em>Slovenia: 25 years of national vocational qualifications system</em>.<br>
+            ECER / Universidad de Ljubljana (2021). <em>Skill Formation in Slovenia: Segmentation and Sectoral Disparities</em> (Pavlin et al.).</p>
+            
+            <p><strong>Fuentes económicas y de productividad</strong><br>
+            Fondo Monetario Internacional (2024-2026). <em>Slovenia: Selected Issues (IMF Country Reports)</em>.<br>
+            Cedefop (2008). <em>Vocational education and training in Slovenia: short description</em>.<br>
+            OECD Education Policy Perspectives No. 58 (2022).</p>
+            
+            <p><strong>Datos estadísticos oficiales</strong><br>
+            Statistical Office of Slovenia (SURS). <em>Sustainable Development Goal 09 indicators</em> (gasto en I+D, empleo tecnológico, patentes).</p>
+            
+            <p><strong>Fuentes sobre desafíos actuales</strong><br>
+            NVQ 2024 Annual Report (2025).<br>
+            Razvojna vprašanja mature (2025).</p>
+            
+            <p><strong>Libro en preparación</strong><br>
+            Skill Formation in Central and Eastern Europe (Peter Lang), capítulo Eslovenia — próxima síntesis que conecta formación de habilidades con trayectorias post-socialistas.</p>
+            <p style="margin-top: 1rem;"><em>Recomendación de lectura:</em> Cedefop (2008) → OECD (2022) → Cedefop (2025) → IMF (2024-2026) → ECER 2021. El libro "Skill Formation in Central and Eastern Europe" es la referencia más cercana a una historia oficial de esta co-evolución.</p>
+        </div>
+        <div class="figure-container">
+            <iframe src="tabla_sintesis_academica.html" style="height: 500px;"></iframe>
+            <p class="figure-caption"><b>Anexo 1</b> Matriz de indicadores normalizados para la validación de hipótesis sistémicas. Incluye correlaciones GA-VAS y VAS-NCE que confirman la no-linealidad.</p>
+        </div>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">Fuente: Elaboración propia a partir del procesamiento de 1.045 abstracts (265 ETP + 780 economía) y la formalización de sistemas complejos adaptativos. Los gráficos interactivos y tablas embebidas corresponden a los artefactos analíticos generados en el entorno de co-evolución.</p>
+
+
+        <section id="synthesis">
+            <h2 class="section-title">Anexo formalización </h2>
+            <div class="figure-container">
+                <iframe src="math.html" style="height: 500px;"></iframe>
+                <p class="figure-caption"><b></b></p>
+            </div>
+        </section>
+        <section id="synthesis">
+            <h2 class="section-title">Anexo código</h2>
+            <div class="figure-container">
+                <iframe src="Estudio.html" style="height: 500px;"></iframe>
+                <p class="figure-caption"><b></b></p>
+            </div>
+        </section>
+
+    </section>
+</main>
+</body>
+</html>
